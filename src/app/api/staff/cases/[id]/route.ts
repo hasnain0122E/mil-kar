@@ -5,6 +5,7 @@ import { suggestForCase } from "@/core/split";
 import type { Case, Pledge } from "@/core/types";
 import { partnerView, segmentsOf } from "@/core/visibility";
 import { caseFields, cnicToHash } from "@/server/fields";
+import { aboutMe } from "@/server/partner";
 import { HttpError, json, mustSucceed, pathId, readJson, requireStaff, route } from "@/server/http";
 
 type Ctx = RouteContext<"/api/staff/cases/[id]">;
@@ -20,7 +21,7 @@ function previews(c: Case, pledges: Pledge[]) {
 }
 
 export const GET = route(async (req: Request, ctx: Ctx) => {
-  const { store } = await requireStaff();
+  const { store, host } = await requireStaff();
   const id = await pathId(ctx);
   const withPhoto = new URL(req.url).searchParams.get("photo") !== "0";
   const [cases, pledges, orgs, logs] = await Promise.all([
@@ -43,6 +44,7 @@ export const GET = route(async (req: Request, ctx: Ctx) => {
     }),
     pledges: pledges.sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
     segments: segmentsOf(pledges),
+    me: { id: host.id, ...aboutMe(host) },
     split: suggestForCase(c, pledges, orgs),
     previews: previews(c, pledges),
     accessLogs: logs.sort((a, b) => b.at.localeCompare(a.at)),

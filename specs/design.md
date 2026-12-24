@@ -73,7 +73,7 @@ All errors return `{ error: "short message" }` with a correct status code.
 | GET /api/family/[token] | token | need type, status, amounts, pledge total and `segments`. No staff notes, organisation names or limits |
 | POST /api/staff/login | public | PIN to session. Wait 500 ms after a wrong PIN |
 | GET /api/staff/cases | staff | queue |
-| GET, PATCH /api/staff/cases/[id] | staff | details, photo, duplicates, split, pledges, partner previews, logs. `?photo=0` leaves out the photo, for polling. Edit fields, but never consent |
+| GET, PATCH /api/staff/cases/[id] | staff | details, photo, duplicates, split, pledges, the host's name and limit, partner previews, logs. `?photo=0` leaves out the photo, for polling. Edit fields, but never consent |
 | POST /api/staff/cases/[id]/decision | staff | `verify` or `reject`, for submitted cases only |
 | POST /api/staff/cases/[id]/sharing | staff | `private`, `gap` or `full`, checked against consent. Only for verified or funded cases |
 | POST /api/staff/cases/[id]/pledge | staff | pledge as the host |

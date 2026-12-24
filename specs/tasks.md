@@ -14,10 +14,10 @@ Times are PKT. If a phase runs 10 minutes late, cut from the list at the bottom.
 - [x] Tests for the pledge rules: too much is refused, a second pledge replaces the first, funded is set at 0, two pledges at once stay within the total
 
 ## Phase 2. Main path (2:55 to 3:30)
-- [ ] /request with voice, photo, text and manual form
-- [ ] /staff login, queue and case page with verify and sharing
-- [ ] /org/join, /org and /org/cases/[id] with pledge
-- [ ] /c/[token] live status and final message
+- [x] /request with voice, photo, text and manual form
+- [x] /staff login, queue and case page with verify and sharing
+- [x] /org/join, /org and /org/cases/[id] with pledge
+- [x] /c/[token] live status and final message
 - [ ] Whole demo path works locally, then deploy
 
 ## Phase 3. Complete it (3:30 to 3:50)
