@@ -47,7 +47,7 @@ Before saying a phase is done, run test, typecheck and build, and try the flow i
 4. **Never store or log a raw CNIC.** Store only its HMAC. Never log request bodies.
 5. **Total pledges never exceed the amount needed.** Enforce this inside one store transaction.
 6. **No real payments.** Show statuses only, and show the "Demo data, no real payments" label on every page.
-7. **Every full-case view by a partner is written to the access log.**
+7. **Every full-case view by a partner is written to the access log**, at most once per organisation, per case, per 10 minutes, so that polling does not flood it.
 8. **Every API route checks its session on the server** and validates input with Zod.
 9. **If Gemini fails, the manual form opens** with everything typed so far. The demo must never dead-end.
 10. Demo data uses made-up people, hospitals and organisations only. Never use a real organisation's name or logo.

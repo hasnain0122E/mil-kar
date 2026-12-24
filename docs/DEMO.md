@@ -10,11 +10,11 @@
 2. **Tell it once (35 s).** Record: *"Mera naam Demo Amina hai. Mere bete ka operation hai, hospital ne saarhe teen lakh ka estimate diya hai, teen January tak chahiye."* Show the filled form. "AI drafts. It never decides."
 3. **Verify once (25 s).** Open the case, show the possible duplicate on the seeded case, tick the hospital call, verify.
 4. **Share the gap (20 s).** Choose Gap only and show the preview. "We don't ask organisations to share their lists. We ask them to share the gap."
-5. **Fund together (45 s).** Judges scan the QR code, join and pledge. The bar fills live.
+5. **Fund together (45 s).** Pledge as the host. Judges scan the QR code, tap Demo Welfare B, C or D (or add a new organisation) and pledge their suggested share. The last one taps "Cover the rest". The bar fills live.
 6. **Finish (15 s).** The mother's phone shows "Ilaaj ka intezam ho gaya". Pause here.
 7. **Close (15 s).** "Organisations pay the hospital directly. Mil Kar never holds the money. Families never pay."
 
-If judges cannot join, use two browser windows as Demo Welfare B and C.
+If judges cannot join, open two separate browser profiles, because windows of one profile share a login. Tap Demo Welfare B in one and C in the other.
 
 ## Video
 Record the screen during one full run, 2 to 3 minutes. Record it by 4:20 AM even if small things are unfinished.
