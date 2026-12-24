@@ -8,6 +8,7 @@ import { NEED_LABEL, SHARING_LABEL, STATUS_LABEL } from "@/components/labels";
 import { Button, inputClass, Loading, Notice } from "@/components/ui";
 import { rupees } from "@/core/rules";
 import type { Case, CaseStatus } from "@/core/types";
+import { DemoControls } from "./DemoControls";
 
 type Row = Pick<
   Case,
@@ -65,6 +66,7 @@ export default function StaffPage() {
           </li>
         ))}
       </ul>
+      <DemoControls onReset={reload} />
     </div>
   );
 }

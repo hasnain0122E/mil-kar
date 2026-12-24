@@ -21,8 +21,8 @@ Times are PKT. If a phase runs 10 minutes late, cut from the list at the bottom.
 - [ ] Whole demo path works locally, then deploy
 
 ## Phase 3. Complete it (3:30 to 3:50)
-- [ ] QR code, reset, meals, pledge statuses, access log
-- [ ] Landing page
+- [x] QR code, reset, meals, pledge statuses, access log
+- [x] Landing page
 - [ ] Impact panel, only if there is time
 - [ ] Deploy
 

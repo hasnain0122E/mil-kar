@@ -31,7 +31,7 @@ const refuse = (reason: RefusalReason, error: string, remaining?: number): Refus
   ...(remaining === undefined ? {} : { remaining }),
 });
 
-const NEXT: Record<PledgeStatus, PledgeStatus | null> = {
+export const NEXT_STATUS: Record<PledgeStatus, PledgeStatus | null> = {
   pledged: "paid_to_hospital",
   paid_to_hospital: "hospital_confirmed",
   hospital_confirmed: null,
@@ -103,7 +103,7 @@ export function movePledge(
   const old = pledges.find((p) => p.id === pledgeId);
   if (!old) return refuse("not_found", "Pledge not found");
   if (!isOpen(c)) return refuse("not_open", "This case is not open");
-  if (NEXT[old.status] !== status) return refuse("not_allowed", "A pledge moves one step forward at a time");
+  if (NEXT_STATUS[old.status] !== status) return refuse("not_allowed", "A pledge moves one step forward at a time");
   const pledge = { ...old, status };
   const all = pledges.map((p) => (p.id === pledgeId ? pledge : p));
   return { ok: true, pledge, patch: funding(c, c.amountNeeded, all, now) };

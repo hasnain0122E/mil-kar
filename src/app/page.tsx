@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { buttonClass, Ur } from "@/components/ui";
 
+const STEPS = [
+  { title: "Tell it once", text: "The family speaks, adds a photo or types. AI fills in a draft, and the family checks it." },
+  { title: "Verify once", text: "A caseworker calls the hospital and checks the case. People decide, never AI." },
+  { title: "Fund it together", text: "Organisations see the gap without a name, and each pledges what it can." },
+];
+
 export default function Home() {
   return (
     <div className="pt-6">
@@ -11,7 +17,21 @@ export default function Home() {
       <Link href="/request" className={`${buttonClass()} mt-8 w-full text-xl sm:w-auto`}>
         Madad chahiye <Ur>مدد چاہیے</Ur>
       </Link>
-      <nav className="mt-10 flex flex-wrap gap-x-6 border-t-2 border-ink/10 pt-4">
+
+      <ol className="mt-12 divide-y-2 divide-ink/10 border-y-2 border-ink/10">
+        {STEPS.map((s) => (
+          <li key={s.title} className="py-5">
+            <h2 className="text-xl font-bold">{s.title}</h2>
+            <p className="mt-1">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mt-10 text-2xl leading-snug font-bold text-balance text-action">
+        We don&apos;t ask organisations to share their lists. We ask them to share the gap.
+      </p>
+
+      <nav className="mt-8 flex flex-wrap gap-x-6">
         <Link href="/staff" className="inline-flex min-h-12 items-center underline underline-offset-4">
           Caseworker login
         </Link>

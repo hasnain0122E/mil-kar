@@ -8,7 +8,7 @@ import { FundingBar } from "@/components/FundingBar";
 import { NEED_LABEL, pledgeLabel, STATUS_LABEL } from "@/components/labels";
 import { PledgeForm } from "@/components/PledgeForm";
 import { Button, buttonClass, Loading, Notice, Section } from "@/components/ui";
-import { rupees } from "@/core/rules";
+import { NEXT_STATUS, rupees } from "@/core/rules";
 import { Details } from "./Details";
 import { Sharing } from "./Sharing";
 import type { StaffCase } from "./types";
@@ -161,18 +161,56 @@ export default function StaffCasePage(props: PageProps<"/staff/cases/[id]">) {
       {data.pledges.length > 0 && (
         <Section title="Pledges">
           <ul className="divide-y divide-ink/10">
-            {data.pledges.map((p) => (
-              <li key={p.id} className="flex justify-between gap-4 py-3">
-                <span>
-                  {p.orgName}
-                  <span className="block text-sm text-ink/70">
-                    {pledgeLabel(c.needType, p.status)}, {dateTime(p.createdAt)}
+            {data.pledges.map((p) => {
+              const next = NEXT_STATUS[p.status];
+              return (
+                <li key={p.id} className="py-3">
+                  <span className="flex justify-between gap-4">
+                    <span>
+                      <span className="font-medium">{p.orgName}</span>
+                      <span className="block text-sm text-ink/70">
+                        {pledgeLabel(c.needType, p.status)}. Made {dateTime(p.createdAt)}
+                      </span>
+                    </span>
+                    <strong className="tabular-nums">{rupees(p.amount)}</strong>
                   </span>
-                </span>
-                <strong className="tabular-nums">{rupees(p.amount)}</strong>
-              </li>
-            ))}
+                  {open && next && (
+                    <Button
+                      kind="plain"
+                      className="mt-2 w-full"
+                      disabled={busy}
+                      aria-label={`Mark ${p.orgName} as: ${pledgeLabel(c.needType, next)}`}
+                      onClick={() => act(`/staff/pledges/${p.id}/status`, { status: next })}
+                    >
+                      Mark as: {pledgeLabel(c.needType, next)}
+                    </Button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          {open && (
+            <p className="mt-2 text-sm text-ink/70">
+              A pledge is locked once it leaves Pledged. The case closes when it is fully funded and every pledge is confirmed.
+            </p>
+          )}
+        </Section>
+      )}
+
+      {c.status !== "submitted" && c.status !== "rejected" && (
+        <Section title="Who opened the full case">
+          {data.accessLogs.length === 0 ? (
+            <p className="text-ink/70">No partner has opened it.</p>
+          ) : (
+            <ul className="divide-y divide-ink/10">
+              {data.accessLogs.map((l) => (
+                <li key={l.id} className="flex justify-between gap-4 py-2">
+                  <span>{l.actor}</span>
+                  <span className="text-ink/70">{dateTime(l.at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Section>
       )}
     </div>
