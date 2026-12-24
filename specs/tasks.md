@@ -4,7 +4,7 @@ Times are PKT. If a phase runs 10 minutes late, cut from the list at the bottom.
 
 ## Phase 0. Setup and first deploy (2:10 to 2:25)
 - [x] `npm install`, `npm test` and `npm run build` pass
-- [ ] Public GitHub repo created and first commit pushed. `.env.local` is not in it
+- [x] Public GitHub repo created and first commit pushed. `.env.local` is not in it
 - [ ] `setup-gcp.sh` and `deploy.sh` run. The live URL opens on a phone
 
 ## Phase 1. Backend (2:25 to 2:55)
