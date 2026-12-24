@@ -1,4 +1,5 @@
-import type { NeedType, Org } from "./types";
+import type { Case, NeedType, Org, Pledge } from "./types";
+import { totalPledged } from "./visibility";
 
 export interface Share {
   orgId: string;
@@ -54,4 +55,18 @@ export function suggestSplit(
     covered: target,
     shortfall: gap - target,
   };
+}
+
+/** The remaining gap, split between joined organisations that have not pledged on this case. */
+export function suggestForCase(
+  c: Pick<Case, "amountNeeded" | "needType">,
+  pledges: Pick<Pledge, "amount" | "orgId">[],
+  orgs: Org[],
+): Split {
+  const pledged = new Set(pledges.map((p) => p.orgId));
+  return suggestSplit(
+    c.amountNeeded - totalPledged(pledges),
+    c.needType,
+    orgs.filter((o) => o.joinedAt !== null && !pledged.has(o.id)),
+  );
 }

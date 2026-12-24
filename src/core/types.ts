@@ -38,6 +38,8 @@ export interface Org {
   /** Most this organisation gives to one case, in rupees. */
   maxPerCase: number;
   supports: NeedType[];
+  /** Null until the organisation joins. The host is joined from the start. */
+  joinedAt: string | null;
   createdAt: string;
 }
 

@@ -3,15 +3,15 @@
 Times are PKT. If a phase runs 10 minutes late, cut from the list at the bottom. Do not move the freeze.
 
 ## Phase 0. Setup and first deploy (2:10 to 2:25)
-- [ ] `npm install`, `npm test` and `npm run build` pass
+- [x] `npm install`, `npm test` and `npm run build` pass
 - [ ] Public GitHub repo created and first commit pushed. `.env.local` is not in it
 - [ ] `setup-gcp.sh` and `deploy.sh` run. The live URL opens on a phone
 
 ## Phase 1. Backend (2:25 to 2:55)
-- [ ] Session, CNIC hash, Store interface, memory store, seed
-- [ ] Every API route in `design.md`
-- [ ] Firestore store
-- [ ] Tests for the pledge rules: too much is refused, a second pledge replaces the first, funded is set at 0, two pledges at once stay within the total
+- [x] Session, CNIC hash, Store interface, memory store, seed
+- [x] Every API route in `design.md`
+- [x] Firestore store
+- [x] Tests for the pledge rules: too much is refused, a second pledge replaces the first, funded is set at 0, two pledges at once stay within the total
 
 ## Phase 2. Main path (2:55 to 3:30)
 - [ ] /request with voice, photo, text and manual form

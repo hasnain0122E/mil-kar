@@ -16,6 +16,9 @@ One Next.js service on Cloud Run:
     src/server/firestore-store.ts
     src/server/session.ts signed cookies, CNIC hash
     src/server/http.ts    errors, Zod validation and session checks for routes
+    src/server/fields.ts  Zod rules for case fields
+    src/server/partner.ts what one partner gets for one case
+    src/server/dates.ts   today's date in Karachi
     src/server/seed.ts    demo data
     src/app/              pages and api routes
     src/components/       shared UI
@@ -49,7 +52,7 @@ Types are in `src/core/types.ts`. Firestore collections: `orgs`, `cases`, `pledg
 
 Changing `amountNeeded` refuses a value below the pledged total, then works out the status again: `verified` while there is a gap, `funded` at 0 (or `closed` if every pledge is already confirmed). It never changes the status of a submitted, rejected or closed case.
 
-In Firestore, do every read before any write. The memory store lives on `globalThis` so it survives hot reload. An empty Firestore loads the seed data on first use.
+In Firestore, do every read before any write. The memory store lives on `globalThis` so it survives hot reload. An empty Firestore loads the seed data on first use. `store.test.ts` also runs against Firestore when `FIRESTORE_EMULATOR_HOST` is set.
 
 ## Sessions
 

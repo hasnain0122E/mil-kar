@@ -8,6 +8,8 @@ export interface GapView {
   amountNeeded: number;
   pledged: number;
   remaining: number;
+  /** Pledge amounts for the funding bar, oldest first. No names or IDs. */
+  segments: number[];
   neededBy: string | null;
   funded: boolean;
 }
@@ -22,6 +24,9 @@ export interface FullView extends Omit<GapView, "level"> {
 
 export const totalPledged = (pledges: Pick<Pledge, "amount">[]) =>
   pledges.reduce((sum, p) => sum + p.amount, 0);
+
+export const segmentsOf = (pledges: Pick<Pledge, "amount" | "createdAt">[]) =>
+  [...pledges].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((p) => p.amount);
 
 /**
  * The ONLY way a partner organisation may receive case data.
@@ -40,6 +45,7 @@ export function partnerView(c: Case, pledges: Pledge[], orgId: string): GapView 
     amountNeeded: c.amountNeeded,
     pledged,
     remaining: Math.max(0, c.amountNeeded - pledged),
+    segments: segmentsOf(pledges),
     neededBy: c.neededBy,
     funded: pledged >= c.amountNeeded,
   };

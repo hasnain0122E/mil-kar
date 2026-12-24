@@ -123,6 +123,13 @@ describe("partnerView", () => {
     expect(partnerView({ ...full, consentFull: false }, [pledge("a", 1000)], "a")?.level).toBe("gap");
   });
 
+  it("returns segments as amounts only, oldest first", () => {
+    const later = { ...pledge("SECRET-ORG", 700), createdAt: "2026-12-25T00:30:00Z" };
+    const v = partnerView(base, [later, pledge("a", 300)], "b");
+    expect(v?.segments).toEqual([300, 700]);
+    expect(JSON.stringify(v)).not.toContain("SECRET");
+  });
+
   it("never leaks secrets at any level", () => {
     for (const sharing of ["gap", "full"] as const) {
       const json = JSON.stringify(partnerView({ ...base, sharing }, [pledge("a", 1000)], "a"));
