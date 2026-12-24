@@ -2,7 +2,7 @@
 
 ## Architecture
 
-One Next.js service on Cloud Run:
+One Next.js service on Vercel (Cloud Run is the backup). Hosted copies must use `STORE=firestore`, because Vercel runs several copies that do not share memory:
 
     Browser -> Next.js pages and /api routes -> Gemini (draft only)
                                              -> Store interface -> Firestore or memory

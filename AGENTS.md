@@ -26,7 +26,7 @@ Before saying a phase is done, run test, typecheck and build, and try the flow i
 
 - Next.js 16 App Router, TypeScript, Tailwind CSS 4, one repo and one service
 - Gemini through `@google/genai`, server side only
-- Firestore on Cloud Run, in-memory store for local work, both behind one `Store` interface
+- Hosted on Vercel, with Cloud Run as the backup. Firestore when hosted, in-memory store for local work, both behind one `Store` interface
 - Live updates by polling every 2 seconds. No websockets and no Firebase client SDK
 - No new dependency unless a spec needs it
 

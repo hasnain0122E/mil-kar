@@ -8,8 +8,24 @@ const COLLECTIONS = ["orgs", "cases", "pledges", "accessLogs", "mealLogs", "file
 const BATCH = 400;
 const ALREADY_EXISTS = 6; // gRPC status code
 
+/** Cloud Run signs in by itself. Elsewhere, such as Vercel, the key file's JSON is in an environment variable. */
+function login() {
+  const json = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!json) return {};
+  let key: { project_id: string; client_email: string; private_key: string };
+  try {
+    key = JSON.parse(json);
+  } catch {
+    throw new Error("FIREBASE_SERVICE_ACCOUNT is not valid JSON"); // never show the value
+  }
+  return {
+    projectId: key.project_id,
+    credentials: { client_email: key.client_email, private_key: key.private_key },
+  };
+}
+
 export class FirestoreStore extends Store {
-  private db = new Firestore({ ignoreUndefinedProperties: true });
+  private db = new Firestore({ ignoreUndefinedProperties: true, ...login() });
 
   private doc(collection: (typeof COLLECTIONS)[number], id: string) {
     return this.db.collection(collection).doc(id);

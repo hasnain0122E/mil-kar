@@ -1,4 +1,18 @@
-# Deploy to Google Cloud Run
+# Deploy to Vercel
+
+1. At https://console.firebase.google.com create a project, then open Firestore Database and create a database in production mode, location `asia-south1` (Mumbai)
+2. In Project settings, Service accounts, choose "Generate new private key". Keep the file private and out of this folder
+3. At https://vercel.com/new import the GitHub repository and add these environment variables:
+   - `STORE`: `firestore`
+   - `FIREBASE_SERVICE_ACCOUNT`: everything in the key file
+   - `GEMINI_API_KEY`, `GEMINI_MODEL`, `SESSION_SECRET` and `STAFF_PIN`: as in `.env.local`
+4. Press Deploy. Every push to `main` deploys again. The first visit loads the demo data
+
+Never use `STORE=memory` on Vercel: requests reach different copies of the app, so cases and pledges would disappear.
+
+---
+
+# Backup: deploy to Google Cloud Run
 
 Do this at the start, while Claude Code runs Prompt 0. A late first deploy is the biggest risk of the night.
 On Windows, run these in Git Bash or WSL, or use Cloud Shell in the Google Cloud console.
