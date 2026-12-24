@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbf8f3;
+  --color-ink: #14213d;
+  --color-action: #0f6b5c;
+  --color-fund: #f2a71b;
+  --color-danger: #b3261e;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+[lang="ur"] {
+  font-family: var(--font-urdu);
+  line-height: 2.2;
+}
