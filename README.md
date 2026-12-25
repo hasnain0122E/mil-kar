@@ -85,6 +85,6 @@ Tests: `npm test`. Deployment: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Team
 
-TODO: names and contributions
+HASNAIN ALI - FULLSTACK AI/ML ENGINEER
 
 <div align="center"><br><b>مل کر · Together</b></div>
